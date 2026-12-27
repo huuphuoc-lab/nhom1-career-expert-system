@@ -1,0 +1,71 @@
+[
+  {
+    "id": "R001",
+    "name": "Suy diễn tư duy logic cao (Luật mẫu tầng 1)",
+    "conditions": [
+      {
+        "fact": "math",
+        "op": ">=",
+        "value": 8.0
+      },
+      {
+        "fact": "informatics",
+        "op": ">=",
+        "value": 8.0
+      }
+    ],
+    "conclusion": {
+      "fact": "logical_thinking",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.85,
+    "description": "[Luật mẫu minh họa v1.0 - chưa phải dữ liệu khoa học đã kiểm chứng] Tầng 1: Từ điểm Toán >= 8.0 và Tin học >= 8.0 suy ra sự kiện trung gian logical_thinking = high."
+  },
+  {
+    "id": "R002",
+    "name": "Đề xuất nhóm ngành Công nghệ thông tin (Luật mẫu tầng 2)",
+    "conditions": [
+      {
+        "fact": "logical_thinking",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "in",
+        "value": ["technology", "programming"]
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "IT"
+    },
+    "priority": 20,
+    "confidence": 0.9,
+    "description": "[Luật mẫu minh họa v1.0 - chưa phải dữ liệu khoa học đã kiểm chứng] Tầng 2: Từ sự kiện trung gian logical_thinking = high kết hợp sở thích công nghệ/lập trình suy ra nhóm ngành IT."
+  },
+  {
+    "id": "R003",
+    "name": "Đề xuất nhóm ngành Phân tích kinh doanh (Luật mẫu tầng 2)",
+    "conditions": [
+      {
+        "fact": "logical_thinking",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "in",
+        "value": ["business", "finance", "data"]
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "Business Analytics"
+    },
+    "priority": 15,
+    "confidence": 0.8,
+    "description": "[Luật mẫu minh họa v1.0 - chưa phải dữ liệu khoa học đã kiểm chứng] Tầng 2: Từ sự kiện trung gian logical_thinking = high kết hợp sở thích kinh doanh/tài chính/dữ liệu suy ra nhóm ngành Business Analytics."
+  }
+]
