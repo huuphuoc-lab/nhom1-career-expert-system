@@ -1,0 +1,126 @@
+{
+  "version": "1.0-draft",
+  "scoring_scale": "Thang 30 điểm (tổng 3 môn theo tổ hợp xét tuyển)",
+  "disclaimer": "Đây là khoảng điểm chuẩn tham khảo khung minh họa (phục vụ đánh giá mức độ cạnh tranh tương đối giữa các nhóm ngành trong bài tập môn Trí tuệ nhân tạo), KHÔNG phải dữ liệu tuyển sinh chính thức của một trường đại học cụ thể. Không sử dụng dữ liệu này làm điều kiện kích hoạt luật suy diễn năng lực trong AI Engine.",
+  "benchmarks": [
+    {
+      "career_group": "IT",
+      "name_vi": "Công nghệ Thông tin & Khoa học Dữ liệu",
+      "exam_blocks": ["A00", "A01", "D01"],
+      "reference_score_range": {
+        "min": 23.0,
+        "max": 28.5
+      },
+      "competitiveness": "high",
+      "sample_majors": [
+        "Khoa học Máy tính",
+        "Kỹ thuật Phần mềm",
+        "Trí tuệ Nhân tạo",
+        "Khoa học Dữ liệu",
+        "An toàn Thông tin"
+      ]
+    },
+    {
+      "career_group": "ENGINEERING",
+      "name_vi": "Kỹ thuật & Tự động hóa",
+      "exam_blocks": ["A00", "A01"],
+      "reference_score_range": {
+        "min": 21.0,
+        "max": 27.0
+      },
+      "competitiveness": "high",
+      "sample_majors": [
+        "Kỹ thuật Điều khiển và Tự động hóa",
+        "Kỹ thuật Cơ điện tử",
+        "Kỹ thuật Điện - Điện tử",
+        "Kỹ thuật Cơ khí",
+        "Kỹ thuật Robot"
+      ]
+    },
+    {
+      "career_group": "BUSINESS",
+      "name_vi": "Kinh tế, Tài chính & Quản trị Kinh doanh",
+      "exam_blocks": ["A00", "A01", "D01"],
+      "reference_score_range": {
+        "min": 22.0,
+        "max": 27.5
+      },
+      "competitiveness": "high",
+      "sample_majors": [
+        "Quản trị Kinh doanh",
+        "Tài chính - Ngân hàng",
+        "Kinh doanh Quốc tế",
+        "Marketing",
+        "Kế toán - Kiểm toán"
+      ]
+    },
+    {
+      "career_group": "DESIGN_MEDIA",
+      "name_vi": "Thiết kế Đồ họa, Kiến trúc & Truyền thông",
+      "exam_blocks": ["H00", "D01"],
+      "reference_score_range": {
+        "min": 20.0,
+        "max": 26.0
+      },
+      "competitiveness": "medium",
+      "sample_majors": [
+        "Thiết kế Đồ họa",
+        "Kiến trúc",
+        "Truyền thông Đa phương tiện",
+        "Thiết kế Công nghiệp",
+        "Quan hệ Công chúng"
+      ]
+    },
+    {
+      "career_group": "HEALTHCARE",
+      "name_vi": "Y – Dược & Khoa học Sức khỏe",
+      "exam_blocks": ["B00"],
+      "reference_score_range": {
+        "min": 22.5,
+        "max": 28.5
+      },
+      "competitiveness": "high",
+      "sample_majors": [
+        "Y khoa",
+        "Dược học",
+        "Răng - Hàm - Mặt",
+        "Điều dưỡng",
+        "Kỹ thuật Xét nghiệm Y học"
+      ]
+    },
+    {
+      "career_group": "EDUCATION",
+      "name_vi": "Sư phạm & Ngôn ngữ",
+      "exam_blocks": ["C00", "D01"],
+      "reference_score_range": {
+        "min": 21.0,
+        "max": 27.5
+      },
+      "competitiveness": "medium",
+      "sample_majors": [
+        "Sư phạm Toán học",
+        "Sư phạm Ngữ văn",
+        "Sư phạm Tiếng Anh",
+        "Ngôn ngữ Anh",
+        "Ngôn ngữ Nhật"
+      ]
+    },
+    {
+      "career_group": "LAW_SOCIAL",
+      "name_vi": "Luật, Quan hệ Quốc tế & Khoa học Xã hội",
+      "exam_blocks": ["C00", "D01"],
+      "reference_score_range": {
+        "min": 21.5,
+        "max": 27.5
+      },
+      "competitiveness": "medium",
+      "sample_majors": [
+        "Luật học",
+        "Luật Kinh tế",
+        "Quan hệ Quốc tế",
+        "Báo chí",
+        "Tâm lý học"
+      ]
+    }
+  ]
+}
