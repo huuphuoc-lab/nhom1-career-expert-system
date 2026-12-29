@@ -1,0 +1,337 @@
+[
+  {
+    "id": "R001",
+    "tier": 1,
+    "name": "Suy diễn tư duy logic cao",
+    "conditions": [
+      {
+        "fact": "math",
+        "op": ">=",
+        "value": 8.0
+      },
+      {
+        "fact": "informatics",
+        "op": ">",
+        "value": 7.5
+      },
+      {
+        "fact": "skills",
+        "op": "contains",
+        "value": "problem_solving"
+      }
+    ],
+    "conclusion": {
+      "fact": "logical_thinking",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.88,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 1: Học sinh có điểm Toán >= 8.0, Tin học > 7.5 và kỹ năng giải quyết vấn đề được suy diễn có tư duy logic ở mức cao."
+  },
+  {
+    "id": "R002",
+    "tier": 1,
+    "name": "Suy diễn năng lực khoa học tự nhiên cao",
+    "conditions": [
+      {
+        "fact": "math",
+        "op": ">=",
+        "value": 7.5
+      },
+      {
+        "fact": "physics",
+        "op": ">=",
+        "value": 7.5
+      },
+      {
+        "fact": "exam_block",
+        "op": "in",
+        "value": ["A00", "A01"]
+      }
+    ],
+    "conclusion": {
+      "fact": "science_aptitude",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.85,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 1: Học sinh thi khối A00/A01 với điểm Toán >= 7.5 và Vật lý >= 7.5 được suy diễn có năng lực khoa học tự nhiên cao."
+  },
+  {
+    "id": "R003",
+    "tier": 1,
+    "name": "Suy diễn tư duy kinh doanh cao",
+    "conditions": [
+      {
+        "fact": "math",
+        "op": ">=",
+        "value": 7.5
+      },
+      {
+        "fact": "english",
+        "op": ">",
+        "value": 7.0
+      },
+      {
+        "fact": "riasec_type",
+        "op": "in",
+        "value": ["E", "C"]
+      },
+      {
+        "fact": "skills",
+        "op": "contains",
+        "value": "leadership"
+      }
+    ],
+    "conclusion": {
+      "fact": "business_mindset",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.82,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 1: Học sinh có Toán >= 7.5, Tiếng Anh > 7.0, nhóm tính cách E/C và kỹ năng lãnh đạo được suy diễn có tư duy kinh doanh cao."
+  },
+  {
+    "id": "R004",
+    "tier": 1,
+    "name": "Suy diễn năng lực sáng tạo thẩm mỹ cao",
+    "conditions": [
+      {
+        "fact": "riasec_type",
+        "op": "==",
+        "value": "A"
+      },
+      {
+        "fact": "literature",
+        "op": ">=",
+        "value": 7.0
+      },
+      {
+        "fact": "physics",
+        "op": "<=",
+        "value": 7.5
+      },
+      {
+        "fact": "skills",
+        "op": "contains",
+        "value": "drawing"
+      }
+    ],
+    "conclusion": {
+      "fact": "creative_ability",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.86,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 1: Học sinh thuộc nhóm tính cách Nghệ thuật (A), Ngữ văn >= 7.0, thiên hướng ít nặng kỹ thuật thuần túy (Vật lý <= 7.5) và có kỹ năng vẽ được suy diễn có năng lực sáng tạo cao."
+  },
+  {
+    "id": "R005",
+    "tier": 1,
+    "name": "Suy diễn thiên hướng chăm sóc và con người cao",
+    "conditions": [
+      {
+        "fact": "biology",
+        "op": ">=",
+        "value": 8.0
+      },
+      {
+        "fact": "chemistry",
+        "op": ">=",
+        "value": 8.0
+      },
+      {
+        "fact": "riasec_type",
+        "op": "in",
+        "value": ["S", "I"]
+      },
+      {
+        "fact": "skills",
+        "op": "contains",
+        "value": "caregiving"
+      }
+    ],
+    "conclusion": {
+      "fact": "people_oriented",
+      "value": "high"
+    },
+    "priority": 10,
+    "confidence": 0.87,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 1: Học sinh giỏi Sinh học (>= 8.0) và Hóa học (>= 8.0), thuộc nhóm tính cách S/I và có kỹ năng chăm sóc được suy diễn có thiên hướng chăm sóc con người cao."
+  },
+  {
+    "id": "R101",
+    "tier": 2,
+    "name": "Đề xuất nhóm ngành Công nghệ Thông tin & Khoa học Dữ liệu",
+    "conditions": [
+      {
+        "fact": "logical_thinking",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "contains",
+        "value": "technology"
+      },
+      {
+        "fact": "skills",
+        "op": "contains",
+        "value": "programming"
+      },
+      {
+        "fact": "exam_block",
+        "op": "in",
+        "value": ["A00", "A01", "D01"]
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "IT"
+    },
+    "priority": 20,
+    "confidence": 0.9,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 2: Từ tư duy logic cao kết hợp sở thích công nghệ, kỹ năng lập trình và tổ hợp A00/A01/D01 đề xuất nhóm ngành IT."
+  },
+  {
+    "id": "R102",
+    "tier": 2,
+    "name": "Đề xuất nhóm ngành Kỹ thuật & Tự động hóa",
+    "conditions": [
+      {
+        "fact": "science_aptitude",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "contains",
+        "value": "engineering"
+      },
+      {
+        "fact": "riasec_type",
+        "op": "in",
+        "value": ["R", "I"]
+      },
+      {
+        "fact": "work_environment",
+        "op": "in",
+        "value": ["lab", "field"]
+      },
+      {
+        "fact": "literature",
+        "op": "<",
+        "value": 8.0
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "ENGINEERING"
+    },
+    "priority": 18,
+    "confidence": 0.86,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 2: Từ năng lực khoa học tự nhiên cao kết hợp sở thích kỹ thuật, nhóm tính cách R/I, môi trường lab/field và thiên hướng tự nhiên hơn xã hội (Ngữ văn < 8.0) đề xuất nhóm ngành ENGINEERING."
+  },
+  {
+    "id": "R103",
+    "tier": 2,
+    "name": "Đề xuất nhóm ngành Kinh tế, Tài chính & Quản trị Kinh doanh",
+    "conditions": [
+      {
+        "fact": "business_mindset",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "contains",
+        "value": "business"
+      },
+      {
+        "fact": "exam_block",
+        "op": "in",
+        "value": ["A00", "A01", "D01"]
+      },
+      {
+        "fact": "work_environment",
+        "op": "==",
+        "value": "office"
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "BUSINESS"
+    },
+    "priority": 18,
+    "confidence": 0.85,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 2: Từ tư duy kinh doanh cao kết hợp sở thích kinh doanh, tổ hợp A00/A01/D01 và môi trường văn phòng đề xuất nhóm ngành BUSINESS."
+  },
+  {
+    "id": "R104",
+    "tier": 2,
+    "name": "Đề xuất nhóm ngành Thiết kế Đồ họa, Kiến trúc & Truyền thông",
+    "conditions": [
+      {
+        "fact": "creative_ability",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "contains",
+        "value": "design"
+      },
+      {
+        "fact": "exam_block",
+        "op": "in",
+        "value": ["H00", "D01"]
+      },
+      {
+        "fact": "work_environment",
+        "op": "==",
+        "value": "creative"
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "DESIGN_MEDIA"
+    },
+    "priority": 17,
+    "confidence": 0.87,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 2: Từ năng lực sáng tạo cao kết hợp sở thích thiết kế, tổ hợp H00/D01 và môi trường sáng tạo đề xuất nhóm ngành DESIGN_MEDIA."
+  },
+  {
+    "id": "R105",
+    "tier": 2,
+    "name": "Đề xuất nhóm ngành Y – Dược & Khoa học Sức khỏe",
+    "conditions": [
+      {
+        "fact": "people_oriented",
+        "op": "==",
+        "value": "high"
+      },
+      {
+        "fact": "interests",
+        "op": "contains",
+        "value": "medicine"
+      },
+      {
+        "fact": "exam_block",
+        "op": "==",
+        "value": "B00"
+      },
+      {
+        "fact": "work_environment",
+        "op": "in",
+        "value": ["hospital", "lab"]
+      }
+    ],
+    "conclusion": {
+      "fact": "career_group",
+      "value": "HEALTHCARE"
+    },
+    "priority": 20,
+    "confidence": 0.92,
+    "description": "[Luật mẫu 2 tầng v2-draft] Tầng 2: Từ thiên hướng chăm sóc con người cao kết hợp sở thích y học, khối B00 và môi trường bệnh viện/phòng thí nghiệm đề xuất nhóm ngành HEALTHCARE."
+  }
+]
