@@ -1,3 +1,4 @@
+
 """Tests for Explanation Trace generation and formatting."""
 
 from __future__ import annotations
@@ -28,6 +29,11 @@ def test_explanation_trace_contains_two_ordered_steps_with_actual_values() -> No
     assert "R001" in step_1["message"]
     assert "logical_thinking = high" in step_1["message"]
 
+    # Check Certainty Factor for R001.
+    assert step_1["cf_premise"] == 1.0
+    assert step_1["cf_rule"] == 0.85
+    assert step_1["cf_conclusion"] == 0.85
+
     step_2 = trace[1]
     assert step_2["step"] == 2
     assert step_2["rule_id"] == "R002"
@@ -35,6 +41,12 @@ def test_explanation_trace_contains_two_ordered_steps_with_actual_values() -> No
     assert step_2["matched_conditions"][0]["actual"] == "high"
     assert "R002" in step_2["message"]
     assert "career_group = IT" in step_2["message"]
+
+    # R002 uses the confidence propagated from R001.
+    assert step_2["cf_premise"] == 0.85
+    assert step_2["cf_rule"] == 0.9
+    assert step_2["cf_conclusion"] == 0.765
+    assert step_2["cf_combined"] == 0.765
 
     formatted = format_explanation_trace(trace)
     assert len(formatted) == 2
@@ -47,3 +59,20 @@ def test_format_empty_explanation_trace() -> None:
     messages = format_explanation_trace([])
     assert len(messages) == 1
     assert "Không có luật nào" in messages[0]
+
+
+def test_explanation_message_contains_cf_information() -> None:
+    """Explanation messages include CF values when available."""
+    result = run_forward_chaining(
+        {
+            "math": 9.0,
+            "informatics": 8.5,
+            "interests": ["programming"],
+        }
+    )
+
+    trace = result["explanation_trace"]
+
+    assert "CF điều kiện" in trace[0]["message"]
+    assert "CF kết luận" in trace[0]["message"]
+    assert "CF sau kết hợp" in trace[0]["message"]

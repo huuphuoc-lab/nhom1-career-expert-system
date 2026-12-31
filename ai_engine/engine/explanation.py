@@ -1,3 +1,4 @@
+
 """Explanation Trace formatting utilities for Forward Chaining inference."""
 
 from __future__ import annotations
@@ -12,21 +13,20 @@ def _format_value(value: Any) -> str:
     return str(value)
 
 
+def _format_cf(value: Any) -> str:
+    """Format a certainty factor with four decimal places."""
+    return f"{float(value):.4f}"
+
+
 def format_step_message(
     step: int,
     rule: Mapping[str, Any],
     matched_conditions: Sequence[Mapping[str, Any]],
+    cf_premise: float | None = None,
+    cf_conclusion: float | None = None,
+    cf_combined: float | None = None,
 ) -> str:
-    """Create a human-readable explanation string for one fired rule.
-
-    Args:
-        step: 1-based inference step index.
-        rule: The rule that fired.
-        matched_conditions: List of conditions with their observed ``actual`` values.
-
-    Returns:
-        A concise Vietnamese explanation sentence describing why the rule fired.
-    """
+    """Create a human-readable Vietnamese explanation for one fired rule."""
     condition_parts = [
         (
             f"{cond['fact']} {cond['op']} {_format_value(cond['value'])} "
@@ -34,32 +34,39 @@ def format_step_message(
         )
         for cond in matched_conditions
     ]
+
     conditions_text = " VÀ ".join(condition_parts)
     conclusion = rule["conclusion"]
-    return (
+
+    message = (
         f"Bước {step} [{rule['id']} - {rule['name']}]: "
         f"Thỏa ({conditions_text}) => Suy ra "
         f"{conclusion['fact']} = {_format_value(conclusion['value'])} "
         f"(priority={rule['priority']}, confidence={rule['confidence']})."
     )
 
+    if cf_premise is not None and cf_conclusion is not None:
+        message += (
+            f" CF điều kiện={_format_cf(cf_premise)},"
+            f" CF kết luận={_format_cf(cf_conclusion)}."
+        )
+
+    if cf_combined is not None:
+        message += f" CF sau kết hợp={_format_cf(cf_combined)}."
+
+    return message
+
 
 def build_explanation_step(
     step: int,
     rule: Mapping[str, Any],
     matched_conditions: list[dict[str, Any]],
+    cf_premise: float | None = None,
+    cf_conclusion: float | None = None,
+    cf_combined: float | None = None,
 ) -> dict[str, Any]:
-    """Build a structured explanation trace entry matching the API contract.
-
-    Args:
-        step: 1-based inference step index.
-        rule: The rule that fired.
-        matched_conditions: Conditions evaluated to True along with actual values.
-
-    Returns:
-        Dictionary representing one step in ``explanation_trace``.
-    """
-    return {
+    """Build a structured explanation trace entry."""
+    result = {
         "step": step,
         "rule_id": str(rule["id"]),
         "rule_name": str(rule["name"]),
@@ -70,19 +77,34 @@ def build_explanation_step(
         },
         "priority": int(rule["priority"]),
         "confidence": float(rule["confidence"]),
-        "message": format_step_message(step, rule, matched_conditions),
     }
 
+    if cf_premise is not None:
+        result["cf_premise"] = cf_premise
 
-def format_explanation_trace(trace: Sequence[Mapping[str, Any]]) -> list[str]:
-    """Format an entire explanation trace into a list of readable messages.
+    if cf_conclusion is not None:
+        result["cf_conclusion"] = cf_conclusion
 
-    Args:
-        trace: Ordered sequence of explanation step dictionaries.
+    if cf_combined is not None:
+        result["cf_combined"] = cf_combined
 
-    Returns:
-        List of formatted step messages; returns an empty-trace notice if none fired.
-    """
+    result["message"] = format_step_message(
+        step=step,
+        rule=rule,
+        matched_conditions=matched_conditions,
+        cf_premise=cf_premise,
+        cf_conclusion=cf_conclusion,
+        cf_combined=cf_combined,
+    )
+
+    return result
+
+
+def format_explanation_trace(
+    trace: Sequence[Mapping[str, Any]],
+) -> list[str]:
+    """Format an entire explanation trace into readable messages."""
     if not trace:
         return ["Không có luật nào được kích hoạt với dữ kiện đầu vào hiện tại."]
+
     return [str(entry["message"]) for entry in trace]

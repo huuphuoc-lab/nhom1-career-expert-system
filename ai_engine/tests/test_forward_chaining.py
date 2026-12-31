@@ -86,8 +86,11 @@ def test_less_than_or_equal_operator_supported(tmp_path: Path) -> None:
 
 def test_evaluate_condition_invalid_operator_raises_inference_error() -> None:
     """Direct evaluation of an unsupported operator raises InferenceError."""
+    condition = {"fact": "math", "op": "!=", "value": 8}
+    facts = {"math": 9}
+
     with pytest.raises(InferenceError, match="Toán tử không được hỗ trợ"):
-        evaluate_condition({"fact": "math", "op": ">", "value": 5}, {"math": 8})
+        evaluate_condition(condition, facts)
 
 
 def test_engine_raises_inference_error_on_non_numeric_comparison() -> None:
